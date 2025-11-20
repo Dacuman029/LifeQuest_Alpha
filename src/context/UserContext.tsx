@@ -8,6 +8,7 @@ import type { User, RewardItem, Task, Boss, DungeonCrawl, JournalEntry, WeeklyRe
 import { xpForLevel } from '@/lib/formulas';
 import { useToast } from '@/hooks/use-toast';
 import { startOfDay, startOfWeek, startOfMonth, isWithinInterval, subHours, isSameDay, getWeek, getYear, subDays, differenceInDays } from 'date-fns';
+import { Star } from 'lucide-react';
 
 type UserContextType = {
   user: User | null;

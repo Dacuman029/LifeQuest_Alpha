@@ -238,3 +238,16 @@ export type WeeklyReview = {
     nextWeekGoals: string;
     mood: 'Great' | 'Good' | 'Okay' | 'Bad' | 'Awful';
 };
+
+export type Quest = {
+  id: string;
+  title: string;
+  description: string;
+  tasks: Task[]; // Or task IDs
+  xpReward: number;
+  coinReward: number;
+  gemReward?: number;
+  pillar: 'Financial' | 'Intellectual' | 'Physical' | 'Spiritual';
+  completed: boolean;
+  expiresAt?: Date;
+};

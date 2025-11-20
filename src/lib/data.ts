@@ -156,9 +156,9 @@ export let mockAchievements: Achievement[] = [
     { id: 's8', title: 'Year of Power', description: 'Maintain a 365-day streak', icon: Diamond, rarity: 'Legendary', unlocked: false, xp: 5000 },
 
     // Pomodoro Achievements
-    { id: 'first_session', name: 'First Focus', description: 'Complete your first pomodoro session', icon: Timer, rarity: 'Common', unlocked: false, xp: 25 },
-    { id: 'marathon', name: 'Focus Marathon', description: 'Complete 8 sessions in one day', icon: Timer, rarity: 'Rare', unlocked: false, xp: 100 },
-    { id: 'streak_master', name: 'Streak Master', description: '30 consecutive days with at least 1 session', icon: Timer, rarity: 'Epic', unlocked: false, xp: 500 },
+    { id: 'first_session', title: 'First Focus', description: 'Complete your first pomodoro session', icon: Timer, rarity: 'Common', unlocked: false, xp: 25 },
+    { id: 'marathon', title: 'Focus Marathon', description: 'Complete 8 sessions in one day', icon: Timer, rarity: 'Rare', unlocked: false, xp: 100 },
+    { id: 'streak_master', title: 'Streak Master', description: '30 consecutive days with at least 1 session', icon: Timer, rarity: 'Epic', unlocked: false, xp: 500 },
 
 
     // Category Specific

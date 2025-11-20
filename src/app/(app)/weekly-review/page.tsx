@@ -15,7 +15,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { format } from 'date-fns';
 import { Loader2, Wand2, Lightbulb, TrendingUp, Target } from 'lucide-react';
-import { weeklyReviewInsights, WeeklyReviewInsightsOutput } from '@/ai/flows/weekly-review-insights';
+import { weeklyReviewInsights, WeeklyReviewInsightsOutput } from '@/lib/replacements';
 import { useToast } from '@/hooks/use-toast';
 import type { WeeklyReview } from '@/lib/types';
 

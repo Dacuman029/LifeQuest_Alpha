@@ -33,7 +33,6 @@ const nextConfig: NextConfig = {
   experimental: {
     // This allows all cross-origin requests to the Next.js development server.
     // Do not use this in production.
-    allowedDevOrigins: ['*'],
   }
 };
 

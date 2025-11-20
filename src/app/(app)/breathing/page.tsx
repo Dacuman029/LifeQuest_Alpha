@@ -13,7 +13,15 @@ export type BreathingPattern = {
   pattern: { instruction: 'Inhale' | 'Hold' | 'Exhale'; duration: number }[];
 };
 
-const exercises = [
+type Exercise = {
+    key: string;
+    title: string;
+    description: string;
+    icon: any;
+    pattern: { instruction: 'Inhale' | 'Hold' | 'Exhale'; duration: number }[];
+};
+
+const exercises: Exercise[] = [
   {
     key: 'box',
     title: 'Box Breathing',

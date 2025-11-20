@@ -10,7 +10,7 @@ import { Bell, Check, Loader2, Trash2, Wand2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import Link from 'next/link';
-import { generatePersonalizedNotifications } from '@/ai/flows/personalized-notifications';
+import { generatePersonalizedNotifications } from '@/lib/replacements';
 import { useToast } from '@/hooks/use-toast';
 import type { Notification as NotificationType } from '@/lib/types';
 
@@ -24,23 +24,17 @@ export default function NotificationsPage() {
     setLoading(true);
     try {
       const result = await generatePersonalizedNotifications({
-        mbti: user.mbti,
-        level: user.level,
-        health: user.health,
-        gold: user.coins,
-        incompleteTasks: tasks.filter(t => !t.completed).map(t => t.title),
-        streak: user.streak,
-        mood: weeklyReviews[0]?.mood,
-        style: user.notificationPreferences.style,
+        user,
+        tasks
       });
 
-      result.notifications.forEach(notification => {
-        addNotification(notification);
+      result.forEach(notification => {
+        addNotification({ message: notification, type: 'ai_personalization' as any });
       });
 
       toast({
         title: "Notifications Generated",
-        description: `${result.notifications.length} new notifications have been created for you.`,
+        description: `${result.length} new notifications have been created for you.`,
       });
 
     } catch (error) {

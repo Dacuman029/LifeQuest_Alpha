@@ -4,14 +4,14 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Loader2, Plus, Wand2 } from 'lucide-react';
-import { aiTaskRecommendations, type AiTaskRecommendationsOutput } from '@/ai/flows/ai-task-recommendations';
+import { aiTaskRecommendations, type AiTaskRecommendationsOutput } from '@/lib/replacements';
 import { Badge } from '../ui/badge';
 import { useUser } from '@/context/UserContext';
 import { calculateTaskCoins, calculateTaskXP } from '@/lib/formulas';
 import type { Task } from '@/lib/types';
 
 export function AiRecommendations() {
-  const [recommendations, setRecommendations] = useState<AiTaskRecommendationsOutput>([]);
+  const [recommendations, setRecommendations] = useState<AiTaskRecommendationsOutput[]>([]);
   const [loading, setLoading] = useState(true); // Start loading by default
   const { user, addTask } = useUser();
 
@@ -40,7 +40,7 @@ export function AiRecommendations() {
     handleGetRecommendations();
   }, []);
 
-  const handleAddQuest = (rec: AiTaskRecommendationsOutput[0]) => {
+  const handleAddQuest = (rec: AiTaskRecommendationsOutput) => {
     if (!user) return;
     const newTask: Omit<Task, 'id' | 'completed'> = {
         title: rec.title,

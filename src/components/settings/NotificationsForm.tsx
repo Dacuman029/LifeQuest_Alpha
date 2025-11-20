@@ -53,7 +53,17 @@ export function NotificationsForm() {
 
   function onSubmit(data: NotificationsFormValues) {
     if (user) {
-        setUser({ ...user, notificationPreferences: data });
+        const preferences = {
+            reminder: data.reminder ?? true,
+            motivation: data.motivation ?? true,
+            achievement: data.achievement ?? true,
+            health_warning: data.health_warning ?? true,
+            streak_reminder: data.streak_reminder ?? true,
+            daily_check_in: data.daily_check_in ?? true,
+            ai_personalization: data.ai_personalization ?? true,
+            style: data.style
+        };
+        setUser({ ...user, notificationPreferences: preferences });
     }
     toast({
       title: "Notifications updated",
