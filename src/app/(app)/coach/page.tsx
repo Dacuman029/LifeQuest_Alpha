@@ -11,7 +11,7 @@ import { Bot, Loader2, Lock, Send } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import ReactMarkdown from 'react-markdown';
-import { aiCoachChat } from '@/ai/flows/ai-coach-chat';
+import { coachChat as aiCoachChat } from '@/lib/replacements';
 import { Card } from '@/components/ui/card';
 import Link from 'next/link';
 

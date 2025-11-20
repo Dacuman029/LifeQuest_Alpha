@@ -16,7 +16,7 @@ import { Progress } from '@/components/ui/progress';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { adaptiveTimingSuggestion, AdaptiveTimingSuggestionOutput } from '@/ai/flows/adaptive-timing-suggestion';
+import { adaptiveTimingSuggestion, AdaptiveTimingSuggestionOutput } from '@/lib/replacements';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -616,12 +616,12 @@ export default function PomodoroPage() {
                     ) : aiSuggestion ? (
                         <div className="space-y-3 text-center">
                             <div className="text-3xl font-bold text-primary">
-                                {aiSuggestion.recommendedDuration} min
+                                {aiSuggestion.workDuration} min
                             </div>
                             <p className="text-sm text-muted-foreground">
                                 {aiSuggestion.reasoning}
                             </p>
-                            <Button onClick={() => handleApplyAISuggestion(aiSuggestion.recommendedDuration)}>
+                            <Button onClick={() => handleApplyAISuggestion(aiSuggestion.workDuration)}>
                                 Apply Suggestion
                             </Button>
                         </div>

@@ -17,7 +17,7 @@ import { useUser } from "@/context/UserContext";
 import { Loader2, Wand2, Star } from "lucide-react";
 import { useForm, Controller } from "react-hook-form";
 import { Slider } from "@/components/ui/slider";
-import { GenerateDungeonCrawlOutput, generateDungeonCrawl } from '@/ai/flows/generate-dungeon-crawl';
+import { GenerateDungeonCrawlOutput, generateDungeonCrawl } from '@/lib/replacements';
 import { DungeonCrawl } from '@/lib/types';
 
 type CreateDungeonDialogProps = {
@@ -65,8 +65,8 @@ export function CreateDungeonDialog({ open, onOpenChange }: CreateDungeonDialogP
         title: generatedDungeon.title,
         description: generatedDungeon.description,
         difficulty: difficulty,
-        xp: generatedDungeon.xp,
-        challenges: generatedDungeon.challenges.map(c => ({ id: crypto.randomUUID(), title: c.title, completed: false }))
+        xp: generatedDungeon.xp || 100,
+        challenges: generatedDungeon.challenges.map((c: any) => ({ id: crypto.randomUUID(), title: c.title, completed: false }))
     }
     addDungeon(newDungeon);
     handleClose();

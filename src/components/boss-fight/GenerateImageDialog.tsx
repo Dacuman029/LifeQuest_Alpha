@@ -14,7 +14,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { generateBossImage } from '@/ai/flows/generate-boss-image';
+import { generateBossImage } from '@/lib/replacements';
 import { Loader2, Wand2 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -34,21 +34,13 @@ export function GenerateImageDialog({ open, onOpenChange, onImageGenerated }: Ge
         setLoading(true);
         setGeneratedImage(null);
         try {
-            const result = await generateBossImage({ prompt });
-            setGeneratedImage(result.imageUrl);
+            const result = await generateBossImage(prompt);
+            setGeneratedImage(result);
 
-            if (result.isPlaceholder) {
-                toast({
-                    title: "Image Generation Failed",
-                    description: "Could not generate an image due to service limits. A placeholder is being used instead.",
-                    variant: "destructive",
-                });
-            } else {
-                 toast({
-                    title: "Image Generated!",
-                    description: "A new boss image has been created.",
-                });
-            }
+            toast({
+                title: "Image Generated!",
+                description: "A new boss image has been created.",
+            });
         } catch (error) {
             console.error(error);
             toast({

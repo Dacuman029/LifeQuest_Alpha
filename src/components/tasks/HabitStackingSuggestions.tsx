@@ -6,15 +6,20 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Loader2, Plus, Wand2, Link2 } from 'lucide-react';
-import { habitStackingSuggestions, type HabitStackingSuggestionsOutput } from '@/ai/flows/habit-stacking-suggestions';
+import { habitStackingSuggestions, type HabitStackingSuggestionsOutput } from '@/lib/replacements';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useUser } from '@/context/UserContext';
 import { calculateTaskCoins, calculateTaskXP } from '@/lib/formulas';
 import type { Task } from '@/lib/types';
 
 
+type Suggestion = {
+    anchor_habit: string;
+    new_habit: string;
+};
+
 export function HabitStackingSuggestions() {
-  const [suggestions, setSuggestions] = useState<HabitStackingSuggestionsOutput>([]);
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const { user, tasks, addTask } = useUser();
 
@@ -26,7 +31,15 @@ export function HabitStackingSuggestions() {
         .filter(t => t.type === 'Daily' || t.type === 'Weekly')
         .map(t => t.title);
       const result = await habitStackingSuggestions({ existingHabits });
-      setSuggestions(result);
+      // Parse the string array from the replacement output
+      const parsedSuggestions: Suggestion[] = result.suggestions.map(s => {
+          const parts = s.split(',');
+          return {
+              anchor_habit: parts[0] || "Existing habit",
+              new_habit: parts[1] || s
+          };
+      });
+      setSuggestions(parsedSuggestions);
     } catch (error) {
       console.error('Error fetching habit stacking suggestions:', error);
     } finally {
@@ -34,7 +47,7 @@ export function HabitStackingSuggestions() {
     }
   };
 
-  const handleAddQuest = (suggestion: { new_habit: string; }) => {
+  const handleAddQuest = (suggestion: Suggestion) => {
     if (!user) return;
     const newTask: Omit<Task, 'id' | 'completed'> = {
         title: suggestion.new_habit,

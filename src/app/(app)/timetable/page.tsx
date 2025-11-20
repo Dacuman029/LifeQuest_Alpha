@@ -10,7 +10,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2, Wand2, Brain, LayoutGrid, Kanban, Save, Trash2, SlidersHorizontal, ChevronsRight, ChevronsLeft, X, Calendar, User as UserIcon } from "lucide-react";
 import { useForm, Controller, SubmitHandler } from "react-hook-form";
-import { smartTimetableGeneration, SmartTimetableInput, SmartTimetableOutput } from "@/ai/flows/smart-timetable-generation";
+import { smartTimetableGeneration, SmartTimetableInput, SmartTimetableOutput } from "@/lib/replacements";
 import { useState, useEffect, useMemo, lazy, Suspense } from "react";
 import { useUser } from "@/context/UserContext";
 import { useToast } from "@/hooks/use-toast";
@@ -529,5 +529,4 @@ export default function TimetablePage() {
             </AnimatePresence>
         </div>
     );
-
-    
+}

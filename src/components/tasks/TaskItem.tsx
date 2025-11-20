@@ -76,9 +76,9 @@ function TaskItemComponent({ task }: { task: Task }) {
         'N/A': 'bg-gray-500/20 text-gray-300 border-gray-500/40',
     };
 
-    const hasPomodoros = task.pomodoros && task.pomodoros > 0;
-    const pomodoroProgress = hasPomodoros ? ((task.pomodorosCompleted || 0) / task.pomodoros) * 100 : 0;
-    const isCompletedByPomodoro = hasPomodoros && (task.pomodorosCompleted || 0) >= task.pomodoros;
+    const hasPomodoros = (task.pomodoros || 0) > 0;
+    const pomodoroProgress = hasPomodoros ? ((task.pomodorosCompleted || 0) / (task.pomodoros || 1)) * 100 : 0;
+    const isCompletedByPomodoro = hasPomodoros && (task.pomodorosCompleted || 0) >= (task.pomodoros || 1);
 
 
     return (

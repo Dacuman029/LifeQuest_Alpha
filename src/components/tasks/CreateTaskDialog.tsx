@@ -22,9 +22,14 @@ import { Info, Loader2, Plus, Sparkles, Wand2 } from "lucide-react";
 import { useForm, Controller } from "react-hook-form";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { useState } from "react";
-import { breakdownQuest, BreakdownQuestOutput } from "@/ai/flows/breakdown-quest";
+import { breakdownQuest, BreakdownQuestOutput } from "@/lib/replacements";
 import { Badge } from "../ui/badge";
 import { Separator } from "../ui/separator";
+
+type BreakdownSubtask = {
+  title: string;
+  description?: string;
+};
 
 type CreateTaskDialogProps = {
   open: boolean;
@@ -45,7 +50,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
     const { user, addTask } = useUser();
     const { register, handleSubmit, control, reset, watch } = useForm<FormValues>();
     const [isAiLoading, setIsAiLoading] = useState(false);
-    const [aiSubtasks, setAiSubtasks] = useState<BreakdownQuestOutput>([]);
+    const [aiSubtasks, setAiSubtasks] = useState<BreakdownSubtask[]>([]);
 
     const questTitle = watch("title");
     
@@ -75,19 +80,24 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
         setIsAiLoading(true);
         setAiSubtasks([]);
         try {
-            const result = await breakdownQuest({ title: questTitle });
-            setAiSubtasks(result);
+            const result = await breakdownQuest({ taskTitle: questTitle });
+            // Map partial tasks to our subtask type
+            const mapped: BreakdownSubtask[] = result.subtasks.map(t => ({
+                title: t.title || "Untitled Subtask",
+                description: t.description
+            }));
+            setAiSubtasks(mapped);
         } catch (error) {
             console.error("Failed to break down quest:", error);
         }
         setIsAiLoading(false);
     }
     
-    const handleAddSubtaskAsQuest = (subtask: BreakdownQuestOutput[number]) => {
+    const handleAddSubtaskAsQuest = (subtask: BreakdownSubtask) => {
         if (!user) return;
         const newQuest: Omit<Task, 'id' | 'completed'> = {
             title: subtask.title,
-            description: subtask.description,
+            description: subtask.description || '',
             category: "Hobbies", // Default
             difficulty: 'Easy', // Default
             type: 'One-time',

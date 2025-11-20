@@ -149,7 +149,7 @@ export default function CharacterPage() {
                                 </div>
                                 <div className='space-y-2'>
                                     <Label htmlFor="char-gender">Gender</Label>
-                                    <Select value={gender} onValueChange={setGender}>
+                                    <Select value={gender} onValueChange={(val) => setGender(val as "male" | "female" | "other" | "prefer-not-to-say")}>
                                         <SelectTrigger id="char-gender">
                                             <SelectValue />
                                         </SelectTrigger>
